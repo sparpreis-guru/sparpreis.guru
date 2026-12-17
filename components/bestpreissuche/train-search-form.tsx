@@ -89,7 +89,7 @@ function WeekdaySelector({ direction, showDirection = true, selected, onChange }
         <div className="text-sm font-medium text-gray-700">{selectionLabel}</div>
         <button
           type="button"
-          className={`inline-flex min-h-9 items-center rounded-md px-1.5 text-xs font-semibold text-blue-700 transition-colors hover:bg-blue-50 hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 ${allDaysSelected ? "invisible" : "visible"}`}
+          className={`inline-flex min-h-9 items-center rounded-md px-1.5 text-xs font-semibold text-blue-700 transition-colors hover:bg-blue-50 hover:text-blue-800 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 ${allDaysSelected ? "invisible" : "visible"}`}
           onClick={() => onChange([...ALL_WEEKDAYS])}
           disabled={allDaysSelected}
           aria-hidden={allDaysSelected}
@@ -103,7 +103,7 @@ function WeekdaySelector({ direction, showDirection = true, selected, onChange }
           <button
             key={weekday.value}
             type="button"
-            className={`inline-flex min-h-11 w-full items-center justify-center gap-1 rounded-md border px-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 ${
+            className={`inline-flex min-h-11 w-full items-center justify-center gap-1 rounded-md border px-2 text-sm font-medium transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 ${
               selected.includes(weekday.value)
                 ? "border-blue-400 bg-blue-100/70 text-blue-900 hover:bg-blue-100"
                 : "border-gray-200 bg-white text-gray-600 hover:border-blue-200 hover:bg-blue-50"
@@ -781,7 +781,7 @@ export function TrainSearchForm({ searchParams, classicModeHref = "/klassik" }: 
       ? "Je weniger Tage du vergleichst, desto schneller erhältst du Ergebnisse."
       : "Optimale Auswahl für schnelle Ergebnisse."
   return (
-    <div className="w-full bg-white p-3 sm:rounded-xl sm:border sm:border-gray-200 sm:p-5 sm:shadow-sm">
+    <div className="w-full bg-white p-3 sm:rounded-xl sm:border sm:border-gray-200 sm:p-5 sm:shadow-xs">
       <DateTimeControlStyle />
       <div className="mb-5 flex items-start justify-between gap-3">
         <div className="min-w-0">
@@ -789,7 +789,7 @@ export function TrainSearchForm({ searchParams, classicModeHref = "/klassik" }: 
             <h2 className="shrink-0 text-lg font-bold text-gray-900 sm:text-2xl">Bestpreise finden</h2>
             <a
               href={classicModeHref}
-              className="group inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-red-200 bg-gradient-to-r from-red-50 via-orange-50 to-amber-50 px-2 py-1 text-[11px] font-semibold text-red-700 shadow-sm transition hover:-translate-y-0.5 hover:border-red-300 hover:shadow-md sm:gap-1.5 sm:px-3 sm:py-1.5 sm:text-xs"
+              className="group inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-red-200 bg-linear-to-r from-red-50 via-orange-50 to-amber-50 px-2 py-1 text-[11px] font-semibold text-red-700 shadow-xs transition hover:-translate-y-0.5 hover:border-red-300 hover:shadow-md sm:gap-1.5 sm:px-3 sm:py-1.5 sm:text-xs"
               aria-label="Zeitreise zum bahn.guru-Klassikmodus"
             >
               <Sparkles className="h-3 w-3 text-amber-500 transition-transform group-hover:rotate-12 sm:h-3.5 sm:w-3.5" />
@@ -812,7 +812,7 @@ export function TrainSearchForm({ searchParams, classicModeHref = "/klassik" }: 
             <div className="grid grid-cols-2 rounded-lg bg-gray-200/70 p-1" role="group" aria-label="Reiseart wählen">
               <button
                 type="button"
-                className={`min-h-11 rounded-md px-3 py-2 text-sm font-semibold transition ${!rueckfahrtAktiv ? "bg-white text-blue-700 shadow-sm" : "text-gray-600 hover:text-gray-900"}`}
+                className={`min-h-11 rounded-md px-3 py-2 text-sm font-semibold transition ${!rueckfahrtAktiv ? "bg-white text-blue-700 shadow-xs" : "text-gray-600 hover:text-gray-900"}`}
                 onClick={() => handleReturnModeChange(false)}
                 aria-pressed={!rueckfahrtAktiv}
               >
@@ -820,7 +820,7 @@ export function TrainSearchForm({ searchParams, classicModeHref = "/klassik" }: 
               </button>
               <button
                 type="button"
-                className={`min-h-11 rounded-md px-3 py-2 text-sm font-semibold transition ${rueckfahrtAktiv ? "bg-white text-blue-700 shadow-sm" : "text-gray-600 hover:text-gray-900"}`}
+                className={`min-h-11 rounded-md px-3 py-2 text-sm font-semibold transition ${rueckfahrtAktiv ? "bg-white text-blue-700 shadow-xs" : "text-gray-600 hover:text-gray-900"}`}
                 onClick={() => handleReturnModeChange(true)}
                 aria-pressed={rueckfahrtAktiv}
               >
@@ -856,7 +856,7 @@ export function TrainSearchForm({ searchParams, classicModeHref = "/klassik" }: 
                 aria-activedescendant={showStartSuggestions && activeStartSuggestionIndex >= 0 ? `start-suggestion-${activeStartSuggestionIndex}` : undefined}
               />
               {startError && (
-                <div className="absolute z-50 w-full mt-1 bg-amber-50 border border-amber-300 rounded-md shadow-sm p-2">
+                <div className="absolute z-50 w-full mt-1 bg-amber-50 border border-amber-300 rounded-md shadow-xs p-2">
                   <p className="text-xs text-amber-800 flex items-center gap-1">
                     <AlertTriangle className="w-3 h-3" />
                     {startError}
@@ -933,7 +933,7 @@ export function TrainSearchForm({ searchParams, classicModeHref = "/klassik" }: 
                 aria-activedescendant={showZielSuggestions && activeZielSuggestionIndex >= 0 ? `ziel-suggestion-${activeZielSuggestionIndex}` : undefined}
               />
               {zielError && (
-                <div className="absolute z-50 w-full mt-1 bg-amber-50 border border-amber-300 rounded-md shadow-sm p-2">
+                <div className="absolute z-50 w-full mt-1 bg-amber-50 border border-amber-300 rounded-md shadow-xs p-2">
                   <p className="text-xs text-amber-800 flex items-center gap-1">
                     <AlertTriangle className="w-3 h-3" />
                     {zielError}
@@ -1203,12 +1203,12 @@ export function TrainSearchForm({ searchParams, classicModeHref = "/klassik" }: 
           onTransferTimeChange={setUmstiegszeit}
         />
 
-        <div className="sticky bottom-2 z-30 rounded-xl border border-gray-200 bg-white/95 p-2 shadow-lg backdrop-blur sm:static sm:border-0 sm:bg-transparent sm:p-0 sm:shadow-none">
+        <div className="sticky bottom-2 z-30 rounded-xl border border-gray-200 bg-white/95 p-2 shadow-lg backdrop-blur-sm sm:static sm:border-0 sm:bg-transparent sm:p-0 sm:shadow-none">
           <Button
             key={rueckfahrtAktiv ? "return-search" : "single-search"}
             type="submit"
             disabled={hasSearchConfigurationError || returnDetailsInvalid}
-            className="h-auto min-h-11 w-full whitespace-normal rounded-lg bg-blue-600 px-4 py-3 font-semibold text-white shadow-sm hover:bg-blue-700 sm:px-6"
+            className="h-auto min-h-11 w-full whitespace-normal rounded-lg bg-blue-600 px-4 py-3 font-semibold text-white shadow-xs hover:bg-blue-700 sm:px-6"
           >
             <Search className="h-4 w-4" aria-hidden="true" />
             {isSearching
@@ -1222,7 +1222,7 @@ export function TrainSearchForm({ searchParams, classicModeHref = "/klassik" }: 
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-3 px-1 text-xs">
-          <button type="button" onClick={handleReset} className="min-h-11 rounded-md px-2 text-gray-600 underline-offset-4 hover:text-gray-800 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+          <button type="button" onClick={handleReset} className="min-h-11 rounded-md px-2 text-gray-600 underline-offset-4 hover:text-gray-800 hover:underline focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring">
             Angaben zurücksetzen
           </button>
         </div>

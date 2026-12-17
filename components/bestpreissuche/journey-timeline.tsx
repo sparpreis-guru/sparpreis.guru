@@ -104,7 +104,7 @@ export function JourneyTimelineVertical({ legs }: { legs: JourneyLeg[] }) {
             {/* Vehicle + duration */}
             <div className="flex items-center justify-between mb-1">
               <div
-                className={`px-2 py-1 rounded font-semibold text-xs ${vehicleStyle.color} ${vehicleStyle.bg} ${vehicleStyle.border} border whitespace-nowrap shadow-sm`}
+                className={`px-2 py-1 rounded font-semibold text-xs ${vehicleStyle.color} ${vehicleStyle.bg} ${vehicleStyle.border} border whitespace-nowrap shadow-xs`}
               >
                 {vehicleLabel(leg)}
               </div>
@@ -121,7 +121,7 @@ export function JourneyTimelineVertical({ legs }: { legs: JourneyLeg[] }) {
             {!isLast && transferTime !== null && transferStyle && (
               <div className="flex items-center justify-center py-2 border-t border-gray-200">
                 <div
-                  className={`px-2 py-1 rounded-full ${transferStyle.bg} ${transferStyle.text} font-medium text-xs flex items-center gap-1 shadow-sm border ${transferStyle.border}`}
+                  className={`px-2 py-1 rounded-full ${transferStyle.bg} ${transferStyle.text} font-medium text-xs flex items-center gap-1 shadow-xs border ${transferStyle.border}`}
                 >
                   <Clock className="h-3 w-3" />
                   {transferTime}min Umstieg
@@ -199,7 +199,7 @@ export function JourneyTimelineHorizontal({ legs }: { legs: JourneyLeg[] }) {
                 <React.Fragment key={idx}>
                   {/* Start station (first of each chunk) */}
                   {(isFirst || (chunkIdx > 0 && idx === 0)) && (
-                    <div className="flex min-w-0 flex-col text-center flex-shrink-0">
+                    <div className="flex min-w-0 flex-col text-center shrink-0">
                       <div className={`${topRowHeight} flex items-center justify-center px-1`}>
                         <InlineText className={`font-semibold text-gray-800 ${textSize}`}>
                           {leg.abfahrtsOrt}
@@ -220,10 +220,10 @@ export function JourneyTimelineHorizontal({ legs }: { legs: JourneyLeg[] }) {
                   </div>
 
                   {/* Vehicle badge + duration */}
-                  <div className="flex min-w-0 flex-col text-center flex-shrink-0">
+                  <div className="flex min-w-0 flex-col text-center shrink-0">
                     <div className={`${topRowHeight} flex items-center justify-center`}>
                       <div
-                        className={`max-w-[5.75rem] truncate px-2 py-1 rounded font-semibold ${textSize} ${vehicleStyle.color} ${vehicleStyle.bg} ${vehicleStyle.border} border whitespace-nowrap shadow-sm`}
+                        className={`max-w-[5.75rem] truncate px-2 py-1 rounded font-semibold ${textSize} ${vehicleStyle.color} ${vehicleStyle.bg} ${vehicleStyle.border} border whitespace-nowrap shadow-xs`}
                       >
                         {vehicleLabel(leg)}
                       </div>
@@ -240,7 +240,7 @@ export function JourneyTimelineHorizontal({ legs }: { legs: JourneyLeg[] }) {
                   </div>
 
                   {/* Arrival / transfer station */}
-                  <div className="flex min-w-0 flex-col text-center flex-shrink-0">
+                  <div className="flex min-w-0 flex-col text-center shrink-0">
                     <div className={`${topRowHeight} flex items-center justify-center px-1`}>
                       <InlineText className={`font-semibold text-gray-800 ${textSize}`}>
                         {leg.ankunftsOrt}
@@ -260,7 +260,7 @@ export function JourneyTimelineHorizontal({ legs }: { legs: JourneyLeg[] }) {
                               {fmtTime(leg.ankunftsZeitpunkt)}
                             </span>
                             <div
-                              className={`px-1.5 py-0.5 rounded-full ${transferStyle.bg} ${transferStyle.text} font-medium text-[10px] flex items-center gap-0.5 shadow-sm border ${transferStyle.border}`}
+                              className={`px-1.5 py-0.5 rounded-full ${transferStyle.bg} ${transferStyle.text} font-medium text-[10px] flex items-center gap-0.5 shadow-xs border ${transferStyle.border}`}
                             >
                               <Clock className="h-2 w-2" />
                               {transferTime}min

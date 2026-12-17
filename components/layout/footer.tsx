@@ -1,7 +1,7 @@
 'use client'
 
 import { getAppVersion, getCurrentYear } from "@/lib/shared/app-info"
-import { ChevronDown, Github } from "lucide-react"
+import { ChevronDown, CodeXml } from "lucide-react"
 import { useEffect, useState } from "react"
 import { useTurnstileEnabled } from "@/components/search/price-search-provider"
 
@@ -109,7 +109,7 @@ export function Footer({ show = false }: FooterProps) {
             rel="noopener noreferrer"
             className="flex items-center text-blue-600 hover:underline"
           >
-            <Github aria-hidden="true" className="mr-1 h-4 w-4" /> GitHub
+            <CodeXml aria-hidden="true" className="mr-1 h-4 w-4" /> GitHub
           </a>
         </div>
       </div>

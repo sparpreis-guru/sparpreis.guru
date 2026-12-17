@@ -23,7 +23,7 @@ import { Switch } from "@/components/ui/switch"
 import { getBerlinDateKey } from "@/lib/shared/berlin-date"
 
 export const searchControlClass =
-  "h-11 w-full min-w-0 max-w-full box-border px-3 text-base leading-tight rounded-md border border-input bg-background ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+  "h-11 w-full min-w-0 max-w-full box-border px-3 text-base leading-tight rounded-md border border-input bg-background ring-offset-background placeholder:text-muted-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
 
 export const dateTimeControlClass =
   `${searchControlClass} px-2 text-[16px] appearance-none [-webkit-appearance:none] [&::-webkit-date-and-time-value]:min-w-0 [&::-webkit-date-and-time-value]:text-left [&::-webkit-date-and-time-value]:p-0`
@@ -105,7 +105,7 @@ function TimeFilterInfoButton() {
       <PopoverTrigger asChild>
         <button
           type="button"
-          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-500 hover:border-blue-200 hover:text-blue-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-500 hover:border-blue-200 hover:text-blue-600 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
           aria-label="Hinweis zu Zeitfiltern"
         >
           <Info className="h-3.5 w-3.5" />
@@ -229,7 +229,7 @@ function TimeRestrictionFields({
           {draftValues[field] ? (
             <button
               type="button"
-              className="absolute right-0 top-0 flex h-11 w-11 items-center justify-center rounded-md text-gray-500 hover:text-gray-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="absolute right-0 top-0 flex h-11 w-11 items-center justify-center rounded-md text-gray-500 hover:text-gray-700 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
               onMouseDown={(event) => event.preventDefault()}
               onClick={() => {
                 setDraftValues((current) => ({ ...current, [field]: "" }))
@@ -263,9 +263,9 @@ function TimeRestrictionFields({
               <button
                 key={preset.id}
                 type="button"
-                className={`min-h-11 rounded-full border px-3 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
+                className={`min-h-11 rounded-full border px-3 py-1.5 text-sm font-medium transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
                   isActive
-                    ? "border-blue-600 bg-blue-600 text-white shadow-sm"
+                    ? "border-blue-600 bg-blue-600 text-white shadow-xs"
                     : "border-gray-200 bg-white text-gray-700 hover:border-blue-300 hover:bg-blue-50"
                 }`}
                 onClick={() => {
@@ -290,9 +290,9 @@ function TimeRestrictionFields({
           })}
           <button
             type="button"
-            className={`min-h-11 rounded-full border px-3 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
+            className={`min-h-11 rounded-full border px-3 py-1.5 text-sm font-medium transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
               customMode
-                ? "border-blue-600 bg-blue-600 text-white shadow-sm"
+                ? "border-blue-600 bg-blue-600 text-white shadow-xs"
                 : "border-gray-200 bg-white text-gray-700 hover:border-blue-300 hover:bg-blue-50"
             }`}
             onClick={() => {
@@ -424,7 +424,7 @@ export function DirectionTimeFiltersModule({
               aria-pressed={activeDirection === "outbound"}
               className={`rounded-md px-3 py-2 text-left transition ${
                 activeDirection === "outbound"
-                  ? "bg-white text-blue-800 shadow-sm"
+                  ? "bg-white text-blue-800 shadow-xs"
                   : "text-gray-600 hover:text-gray-900"
               }`}
               onClick={() => setActiveDirection("outbound")}
@@ -442,7 +442,7 @@ export function DirectionTimeFiltersModule({
               aria-pressed={activeDirection === "return"}
               className={`rounded-md px-3 py-2 text-left transition ${
                 activeDirection === "return"
-                  ? "bg-white text-blue-800 shadow-sm"
+                  ? "bg-white text-blue-800 shadow-xs"
                   : "text-gray-600 hover:text-gray-900"
               }`}
               onClick={() => setActiveDirection("return")}
@@ -669,7 +669,7 @@ export function TravelerOptionsModule({
                 <button
                   key={value}
                   type="button"
-                  className={`min-h-11 flex-1 rounded-lg border px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
+                  className={`min-h-11 flex-1 rounded-lg border px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
                     travelClass === value
                       ? "border-blue-400 bg-blue-100 text-blue-900"
                       : "border-gray-300 bg-white text-gray-700 hover:border-blue-400 hover:bg-blue-50"
@@ -764,7 +764,7 @@ export function ConnectionOptionsModule({
               Schnellste Verbindungen bevorzugen
             </span>
             <span className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${fastConnections ? "bg-blue-600" : "bg-gray-300"}`} aria-hidden="true">
-              <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform ${fastConnections ? "translate-x-5" : "translate-x-0.5"}`} />
+              <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow-sm transition-transform ${fastConnections ? "translate-x-5" : "translate-x-0.5"}`} />
             </span>
           </button>
 
@@ -780,7 +780,7 @@ export function ConnectionOptionsModule({
               Nur Direktverbindungen
             </span>
             <span className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${direct ? "bg-blue-600" : "bg-gray-300"}`} aria-hidden="true">
-              <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform ${direct ? "translate-x-5" : "translate-x-0.5"}`} />
+              <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow-sm transition-transform ${direct ? "translate-x-5" : "translate-x-0.5"}`} />
             </span>
           </button>
 

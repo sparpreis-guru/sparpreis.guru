@@ -297,14 +297,14 @@ export function DayDetailsPanel({
   return (
     <section
       id="day-connections"
-      className="rounded-lg border border-gray-200 bg-white shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+      className="rounded-lg border border-gray-200 bg-white shadow-xs focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-blue-500"
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
       onKeyDown={handleKeyDown}
       tabIndex={0}
       aria-label={`Verbindungen am ${formattedDate}`}
     >
-      <header className="sticky top-0 z-30 rounded-t-lg border-b border-blue-200 bg-blue-50/95 px-2 py-2 shadow-sm backdrop-blur sm:px-3">
+      <header className="sticky top-0 z-30 rounded-t-lg border-b border-blue-200 bg-blue-50/95 px-2 py-2 shadow-xs backdrop-blur-sm sm:px-3">
         <div className="grid grid-cols-[minmax(0,1fr)_minmax(7rem,1.35fr)_minmax(0,1fr)] items-center gap-1 sm:gap-2">
           <div className="flex min-w-0 justify-start">
             {previousDay ? (
@@ -313,7 +313,7 @@ export function DayDetailsPanel({
               size="sm"
               onClick={() => handleNavigate(-1)}
               disabled={!onNavigateDay}
-              className="h-9 min-w-0 justify-start rounded-md border-blue-200 bg-white px-1.5 text-xs font-semibold text-blue-700 shadow-sm transition hover:border-blue-300 hover:bg-blue-50 active:translate-y-px sm:px-2 sm:text-sm"
+              className="h-9 min-w-0 justify-start rounded-md border-blue-200 bg-white px-1.5 text-xs font-semibold text-blue-700 shadow-xs transition hover:border-blue-300 hover:bg-blue-50 active:translate-y-px sm:px-2 sm:text-sm"
               title={`Vorheriger Tag: ${new Date(previousDay).toLocaleDateString("de-DE", { dateStyle: "full" })}`}
               aria-label={`Vorheriger Tag: ${new Date(previousDay).toLocaleDateString("de-DE", { dateStyle: "full" })}`}
             >
@@ -338,7 +338,7 @@ export function DayDetailsPanel({
               size="sm"
               onClick={() => handleNavigate(1)}
               disabled={!onNavigateDay}
-              className="h-9 min-w-0 justify-end rounded-md border-blue-200 bg-white px-1.5 text-xs font-semibold text-blue-700 shadow-sm transition hover:border-blue-300 hover:bg-blue-50 active:translate-y-px sm:px-2 sm:text-sm"
+              className="h-9 min-w-0 justify-end rounded-md border-blue-200 bg-white px-1.5 text-xs font-semibold text-blue-700 shadow-xs transition hover:border-blue-300 hover:bg-blue-50 active:translate-y-px sm:px-2 sm:text-sm"
               title={`Folgender Tag: ${new Date(nextDay).toLocaleDateString("de-DE", { dateStyle: "full" })}`}
               aria-label={`Folgender Tag: ${new Date(nextDay).toLocaleDateString("de-DE", { dateStyle: "full" })}`}
             >
@@ -426,7 +426,7 @@ function DayDetailsPanelSkeleton() {
   return (
     <section
       id="day-connections"
-      className="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm"
+      className="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-xs"
       aria-label="Verbindungen für den ersten Reisetag werden geladen"
       aria-busy="true"
     >

@@ -499,7 +499,7 @@ export function UrlauberfinderResults({
               {results.length} Ziel{results.length !== 1 ? "e" : ""}
             </span>
           </div>
-          <div className="overflow-hidden rounded-lg border border-blue-200 bg-white shadow-sm">
+          <div className="overflow-hidden rounded-lg border border-blue-200 bg-white shadow-xs">
             <DynamicLeaflet
               destinations={results}
               homeStation={homeStation}
@@ -512,7 +512,7 @@ export function UrlauberfinderResults({
       )}
 
       {(hasResults || isLoading) && (
-        <section className="overflow-hidden border-y border-gray-200 bg-white sm:rounded-lg sm:border sm:shadow-sm">
+        <section className="overflow-hidden border-y border-gray-200 bg-white sm:rounded-lg sm:border sm:shadow-xs">
           <header className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-2 gap-y-2 border-b border-blue-200 bg-blue-50 px-4 py-4 sm:gap-x-3 lg:grid-cols-[minmax(0,1fr)_auto_auto] lg:items-center">
             <div className="min-w-0 flex-1">
               <div className="text-xs font-semibold uppercase tracking-wide text-blue-700">Urlaubsfinder</div>
@@ -533,7 +533,7 @@ export function UrlauberfinderResults({
               </div>
             </div>
             {minimumPrice !== null && (
-              <div className="shrink-0 self-start rounded-lg border border-green-200 bg-green-50 px-2 py-1.5 text-green-800 shadow-sm sm:px-4 sm:py-2 sm:text-right lg:col-start-3 lg:row-start-1 lg:self-center">
+              <div className="shrink-0 self-start rounded-lg border border-green-200 bg-green-50 px-2 py-1.5 text-green-800 shadow-xs sm:px-4 sm:py-2 sm:text-right lg:col-start-3 lg:row-start-1 lg:self-center">
                 <div className="text-[10px] font-medium text-green-700 sm:text-xs">
                   {isRoundTripSearch ? "Günstigster Gesamtpreis" : "Günstigster Preis"}
                 </div>
@@ -587,7 +587,7 @@ export function UrlauberfinderResults({
       )}
 
       {hasUnavailable && (
-        <div className="bg-white rounded-2xl border border-amber-200 shadow-sm overflow-hidden">
+        <div className="bg-white rounded-2xl border border-amber-200 shadow-xs overflow-hidden">
           <div className="px-4 py-2.5 border-b border-amber-100 flex items-center gap-2 bg-amber-50">
             <AlertCircle className="w-4 h-4 text-amber-600" />
             <span className="font-semibold text-sm text-amber-900">

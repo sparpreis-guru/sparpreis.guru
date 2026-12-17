@@ -374,7 +374,7 @@ export function PriceCalendar({
       />
 
       {/* Calendar Header und Legende */}
-      <div className="mt-4 overflow-hidden border-y border-gray-200 bg-white sm:rounded-lg sm:border sm:shadow-sm">
+      <div className="mt-4 overflow-hidden border-y border-gray-200 bg-white sm:rounded-lg sm:border sm:shadow-xs">
         {startStation && zielStation && (
           <header className="flex flex-wrap items-start justify-between gap-x-2 gap-y-3 border-b border-blue-100 bg-blue-50/70 px-4 py-4 sm:flex-nowrap sm:items-center sm:gap-3 sm:px-5">
             <div className="min-w-[9rem] flex-1">
@@ -393,7 +393,7 @@ export function PriceCalendar({
             <div
                 className={`w-max min-w-[8.5rem] shrink-0 self-start rounded-lg border px-2 py-1.5 sm:min-w-[10rem] sm:self-center sm:px-4 sm:py-2 sm:text-right ${
                 minPrice > 0
-                  ? "border-green-200 bg-green-50 shadow-sm"
+                  ? "border-green-200 bg-green-50 shadow-xs"
                   : allFlexPricesUnavailable
                     ? "border-amber-200 bg-amber-50"
                     : "border-blue-100 bg-white/60"
@@ -450,7 +450,7 @@ export function PriceCalendar({
                 <button
                   type="button"
                   className={`rounded px-2.5 py-1 text-xs font-semibold transition-colors sm:px-3 ${
-                    priceView === "sparpreis" ? "bg-white text-blue-700 shadow-sm" : "text-gray-600 hover:text-gray-900"
+                    priceView === "sparpreis" ? "bg-white text-blue-700 shadow-xs" : "text-gray-600 hover:text-gray-900"
                   }`}
                   aria-pressed={priceView === "sparpreis"}
                   onClick={() => setPriceView("sparpreis")}
@@ -460,7 +460,7 @@ export function PriceCalendar({
                 <button
                   type="button"
                   className={`rounded px-2.5 py-1 text-xs font-semibold transition-colors sm:px-3 ${
-                    priceView === "flexpreis" ? "bg-white text-blue-700 shadow-sm" : "text-gray-600 hover:text-gray-900"
+                    priceView === "flexpreis" ? "bg-white text-blue-700 shadow-xs" : "text-gray-600 hover:text-gray-900"
                   }`}
                   aria-pressed={priceView === "flexpreis"}
                   onClick={() => setPriceView("flexpreis")}
@@ -614,7 +614,7 @@ export function PriceCalendar({
                       hasResult ? "bg-gray-50" : 
                       showRequestPrompt ? "border-dashed border-blue-200 bg-white text-blue-700" : "bg-white"}
                     ${canRequestDay ? "cursor-pointer" : ""}
-                    ${canOpenDay ? "cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2" : ""}
+                    ${canOpenDay ? "cursor-pointer focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2" : ""}
                     ${!isInteractiveDay ? "cursor-default" : ""}
                   `}
                   onClick={() => {

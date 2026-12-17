@@ -156,7 +156,7 @@ export function SearchProgressPanel({
         ref={panelRef}
         id={panelId}
         className={cn(
-          "scroll-mt-4 overflow-hidden rounded-lg border bg-white shadow-sm",
+          "scroll-mt-4 overflow-hidden rounded-lg border bg-white shadow-xs",
           state === "active" && "border-blue-200",
           state === "completed" && "border-green-200",
           state === "cancelled" && "border-amber-200"

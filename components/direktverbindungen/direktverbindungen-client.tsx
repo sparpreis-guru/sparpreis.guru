@@ -13,7 +13,7 @@ import {
   Loader2,
   MapPin,
   MapPinned,
-  RailSymbol,
+  TrainTrack,
   Route,
   Search,
   TrainFront,
@@ -145,7 +145,7 @@ interface DirectConnectionsDbRefreshStatus {
 }
 
 const ctrl =
-  "h-11 w-full min-w-0 max-w-full box-border px-3 text-base leading-tight rounded-md border border-input bg-background ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+  "h-11 w-full min-w-0 max-w-full box-border px-3 text-base leading-tight rounded-md border border-input bg-background ring-offset-background placeholder:text-muted-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
 
 function normalize(value: string): string {
   return value
@@ -693,7 +693,7 @@ export default function DirektverbindungenClient({ showFooter = false }: Direktv
         </header>
 
         <section className="mb-8">
-          <div className="w-full bg-white p-3 sm:rounded-xl sm:border sm:border-gray-200 sm:p-5 sm:shadow-sm">
+          <div className="w-full bg-white p-3 sm:rounded-xl sm:border sm:border-gray-200 sm:p-5 sm:shadow-xs">
             <div className="mb-5 flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <h2 className="text-lg font-bold text-gray-900 sm:text-2xl">Direktverbindungen</h2>
@@ -791,7 +791,7 @@ export default function DirektverbindungenClient({ showFooter = false }: Direktv
                     </div>
                     <div className="grid grid-cols-3 rounded-lg bg-gray-200/70 p-1" role="group" aria-label="Verkehrsmittel wählen">
                       {([
-                        ["all", "Alle", productCounts.all, RailSymbol],
+                        ["all", "Alle", productCounts.all, TrainTrack],
                         ["longDistance", "Fernverkehr", productCounts.longDistance, TrainFront],
                         ["regional", "Nahverkehr", productCounts.regional, TramFront],
                       ] as const).map(([value, label, count, ProductIcon]) => (
@@ -802,7 +802,7 @@ export default function DirektverbindungenClient({ showFooter = false }: Direktv
                           disabled={isLoading}
                           className={`min-w-0 rounded-md px-1.5 py-2 text-xs font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 sm:px-3 sm:text-sm ${
                             productFilter === value
-                              ? "bg-white text-blue-700 shadow-sm"
+                              ? "bg-white text-blue-700 shadow-xs"
                               : "text-gray-600 hover:text-gray-900"
                           }`}
                           aria-pressed={productFilter === value}
@@ -843,7 +843,7 @@ export default function DirektverbindungenClient({ showFooter = false }: Direktv
                           disabled={isLoading}
                           className={`rounded-md px-2 py-2 text-xs font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm ${
                             maxDuration === value
-                              ? "bg-white text-blue-700 shadow-sm"
+                              ? "bg-white text-blue-700 shadow-xs"
                               : "text-gray-600 hover:text-gray-900"
                           }`}
                           aria-pressed={maxDuration === value}
@@ -883,7 +883,7 @@ export default function DirektverbindungenClient({ showFooter = false }: Direktv
                         disabled={isLoading}
                         className={`rounded-md px-2 py-2 text-xs font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm ${
                           minTripsPerDay === value
-                            ? "bg-white text-blue-700 shadow-sm"
+                            ? "bg-white text-blue-700 shadow-xs"
                             : "text-gray-600 hover:text-gray-900"
                         }`}
                         aria-pressed={minTripsPerDay === value}
@@ -896,7 +896,7 @@ export default function DirektverbindungenClient({ showFooter = false }: Direktv
                 </fieldset>
               </div>
 
-              <div className="sticky bottom-2 z-30 rounded-xl border border-gray-200 bg-white/95 p-2 shadow-lg backdrop-blur sm:static sm:border-0 sm:bg-transparent sm:p-0 sm:shadow-none">
+              <div className="sticky bottom-2 z-30 rounded-xl border border-gray-200 bg-white/95 p-2 shadow-lg backdrop-blur-sm sm:static sm:border-0 sm:bg-transparent sm:p-0 sm:shadow-none">
                 {isDatabaseUpdating && (
                   <span role="status" aria-live="polite" className="sr-only">
                     Die Direktverbindungsdaten werden aktualisiert. Die Suche ist gleich verfügbar.
@@ -905,7 +905,7 @@ export default function DirektverbindungenClient({ showFooter = false }: Direktv
                 <Button
                   type="submit"
                   disabled={isLoading}
-                  className="w-full rounded-lg bg-blue-600 px-6 py-3 font-semibold text-white shadow-sm hover:bg-blue-700 disabled:bg-blue-100 disabled:text-blue-800 disabled:opacity-100"
+                  className="w-full rounded-lg bg-blue-600 px-6 py-3 font-semibold text-white shadow-xs hover:bg-blue-700 disabled:bg-blue-100 disabled:text-blue-800 disabled:opacity-100"
                 >
                   {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Route className="h-4 w-4" />}
                   {isDatabaseUpdating
@@ -922,7 +922,7 @@ export default function DirektverbindungenClient({ showFooter = false }: Direktv
         {error && (
           <section className="mb-8 rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
             <div className="flex gap-3">
-              <Info className="mt-0.5 h-5 w-5 flex-shrink-0" />
+              <Info className="mt-0.5 h-5 w-5 shrink-0" />
               <div>
                 <div className="font-semibold">Datenbasis fehlt</div>
                 <p className="mt-1">
@@ -934,7 +934,7 @@ export default function DirektverbindungenClient({ showFooter = false }: Direktv
         )}
 
         <section ref={resultsSectionRef} className="mb-8 scroll-mt-4 space-y-4">
-          <div className="border-y border-gray-200 bg-white p-2 sm:rounded-lg sm:border sm:p-4 sm:shadow-sm">
+          <div className="border-y border-gray-200 bg-white p-2 sm:rounded-lg sm:border sm:p-4 sm:shadow-xs">
             <div className="mb-3 flex flex-col items-stretch gap-2 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <h3 className="text-md font-semibold text-gray-800">Karte</h3>
@@ -950,7 +950,7 @@ export default function DirektverbindungenClient({ showFooter = false }: Direktv
                 <Badge className="border-red-200 bg-red-50 text-[10px] text-red-700 hover:bg-red-50 sm:text-xs">Fernverkehr</Badge>
                 <Badge className="border-emerald-200 bg-emerald-50 text-[10px] text-emerald-700 hover:bg-emerald-50 sm:text-xs">Nahverkehr</Badge>
                 <Badge className="border-purple-200 bg-purple-50 text-[10px] text-purple-700 hover:bg-purple-50 sm:text-xs">Beides</Badge>
-                <div className="ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-full border border-gray-200 bg-white px-2 py-1 shadow-sm sm:gap-2 sm:px-3 sm:py-1.5">
+                <div className="ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-full border border-gray-200 bg-white px-2 py-1 shadow-xs sm:gap-2 sm:px-3 sm:py-1.5">
                   <Switch
                     id="duration-overlay-toggle"
                     checked={showDurationOverlay}
@@ -982,7 +982,7 @@ export default function DirektverbindungenClient({ showFooter = false }: Direktv
             />
           </div>
 
-          <div className="border-y border-gray-200 bg-white p-2 sm:rounded-lg sm:border sm:p-4 sm:shadow-sm">
+          <div className="border-y border-gray-200 bg-white p-2 sm:rounded-lg sm:border sm:p-4 sm:shadow-xs">
             <div className="mb-3 flex items-start justify-between gap-3">
               <div>
                 <h3 className="text-md font-semibold text-gray-800">Direkt erreichbare Ziele</h3>
@@ -992,7 +992,7 @@ export default function DirektverbindungenClient({ showFooter = false }: Direktv
                     : "Noch kein Startbahnhof ausgewählt"}
                 </p>
               </div>
-              <Database className="h-5 w-5 flex-shrink-0 text-blue-600" />
+              <Database className="h-5 w-5 shrink-0 text-blue-600" />
             </div>
 
             {selectedStation && (
@@ -1070,7 +1070,7 @@ export default function DirektverbindungenClient({ showFooter = false }: Direktv
                     tabIndex={0}
                     className={`w-full rounded-lg border p-3 text-left transition-all ${
                       highlightedStationId === connection.station.id
-                        ? "border-blue-300 bg-blue-50 shadow-sm"
+                        ? "border-blue-300 bg-blue-50 shadow-xs"
                         : "border-gray-200 bg-white hover:border-blue-200 hover:bg-blue-50/60"
                     }`}
                   >
@@ -1229,7 +1229,7 @@ export default function DirektverbindungenClient({ showFooter = false }: Direktv
           <button
             type="button"
             onClick={() => resultsSectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}
-            className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-3 z-[1400] inline-flex min-h-11 items-center gap-2 rounded-full border border-blue-200 bg-white px-3.5 py-2 text-xs font-semibold text-blue-700 shadow-lg transition-colors hover:border-blue-300 hover:bg-blue-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 md:hidden"
+            className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-3 z-[1400] inline-flex min-h-11 items-center gap-2 rounded-full border border-blue-200 bg-white px-3.5 py-2 text-xs font-semibold text-blue-700 shadow-lg transition-colors hover:border-blue-300 hover:bg-blue-50 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-blue-500 md:hidden"
             aria-label="Zum Ergebnisbereich bei der Karte scrollen"
           >
             <ArrowUp className="h-4 w-4" />

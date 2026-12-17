@@ -563,12 +563,12 @@ function ComboMatrix({
           className="grid min-w-max gap-1 [--matrix-label-width:4.5rem] sm:[--matrix-label-width:5.5rem]"
           style={{ gridTemplateColumns: `var(--matrix-label-width) repeat(${matrixOutwardDates.length}, minmax(4.5rem, 1fr))` }}
         >
-          <div className="sticky left-0 top-0 z-50 flex flex-col border-b border-r border-gray-200 bg-white p-1 text-[9px] font-semibold leading-tight text-gray-500 shadow-sm before:absolute before:-right-1 before:top-0 before:h-full before:w-1 before:bg-white before:content-[''] after:absolute after:-bottom-1 after:left-0 after:h-1 after:w-full after:bg-white after:content-['']">
+          <div className="sticky left-0 top-0 z-50 flex flex-col border-b border-r border-gray-200 bg-white p-1 text-[9px] font-semibold leading-tight text-gray-500 shadow-xs before:absolute before:-right-1 before:top-0 before:h-full before:w-1 before:bg-white before:content-[''] after:absolute after:-bottom-1 after:left-0 after:h-1 after:w-full after:bg-white after:content-['']">
             <span className="self-end">Hin →</span>
             <span>Rück ↓</span>
           </div>
           {matrixOutwardDates.map((date) => (
-            <div key={date} className="sticky top-0 z-40 border-b border-r border-blue-100 bg-blue-50 px-1 py-1 text-center text-[11px] font-semibold text-blue-800 shadow-sm after:absolute after:-bottom-1 after:left-0 after:h-1 after:w-full after:bg-white after:content-[''] sm:px-2">
+            <div key={date} className="sticky top-0 z-40 border-b border-r border-blue-100 bg-blue-50 px-1 py-1 text-center text-[11px] font-semibold text-blue-800 shadow-xs after:absolute after:-bottom-1 after:left-0 after:h-1 after:w-full after:bg-white after:content-[''] sm:px-2">
               <div>Hin</div>
               <div>{formatDate(date)}</div>
             </div>
@@ -576,7 +576,7 @@ function ComboMatrix({
 
           {matrixReturnDates.map((returnDate) => (
             <div key={returnDate} className="contents">
-              <div className="sticky left-0 z-30 border-b border-r border-gray-200 bg-gray-100 px-1 py-2 text-[11px] font-semibold text-gray-700 shadow-sm after:absolute after:-right-1 after:top-0 after:h-full after:w-1 after:bg-white after:content-[''] sm:px-2">
+              <div className="sticky left-0 z-30 border-b border-r border-gray-200 bg-gray-100 px-1 py-2 text-[11px] font-semibold text-gray-700 shadow-xs after:absolute after:-right-1 after:top-0 after:h-full after:w-1 after:bg-white after:content-[''] sm:px-2">
                 <div>Rück</div>
                 <div>{formatDate(returnDate)}</div>
               </div>
@@ -652,7 +652,7 @@ function ComboMatrix({
                     className={cn(
                       "group relative z-0 min-h-14 rounded-md border px-1 py-1 text-center text-xs transition sm:px-2",
                       showPrice && getCellTone(total),
-                      showPrice && "cursor-pointer hover:shadow-sm",
+                      showPrice && "cursor-pointer hover:shadow-xs",
                       showPrice && isOutsideStayFilter && "overflow-hidden !border-slate-300 after:absolute after:right-0 after:top-0 after:border-l-[8px] after:border-t-[8px] after:border-l-transparent after:border-t-slate-500 after:content-['']",
                       (isInitialPending || showLazyPending || isFullMatrixPending) && "border-blue-100 bg-blue-50 text-blue-700",
                       showRequestPrompt && !isOutsideStayFilter && "cursor-pointer border-dashed border-blue-200 bg-white text-blue-700 hover:border-blue-300 hover:bg-blue-50",
@@ -941,14 +941,14 @@ function CombinationSearchTimeline({
           onPointerCancel={(event) => handlePointerEnd("outward", event)}
           onKeyDown={(event) => handleMarkerKeyDown("outward", event)}
           className={cn(
-            "absolute top-1 z-20 flex h-8 w-8 touch-none items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 sm:top-8",
+            "absolute top-1 z-20 flex h-8 w-8 touch-none items-center justify-center rounded-full focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 sm:top-8",
             selectableOutwardDates.length > 1 ? "cursor-grab active:cursor-grabbing" : "cursor-default",
             markerAlignment(outwardPosition),
             dragging === "outward" && "z-30"
           )}
           style={{ left: `${outwardPosition}%` }}
         >
-          <span className="flex h-5 w-5 items-center justify-center rounded-full border-2 border-white bg-blue-600 text-white shadow-sm transition-transform hover:scale-110">
+          <span className="flex h-5 w-5 items-center justify-center rounded-full border-2 border-white bg-blue-600 text-white shadow-xs transition-transform hover:scale-110">
             <GripVertical className="h-3 w-3" />
           </span>
         </button>
@@ -973,14 +973,14 @@ function CombinationSearchTimeline({
           onPointerCancel={(event) => handlePointerEnd("return", event)}
           onKeyDown={(event) => handleMarkerKeyDown("return", event)}
           className={cn(
-            "absolute top-1 z-20 flex h-8 w-8 touch-none items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 sm:top-8",
+            "absolute top-1 z-20 flex h-8 w-8 touch-none items-center justify-center rounded-full focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 sm:top-8",
             selectableReturnDates.length > 1 ? "cursor-grab active:cursor-grabbing" : "cursor-default",
             markerAlignment(returnPosition),
             dragging === "return" && "z-30"
           )}
           style={{ left: `${returnPosition}%` }}
         >
-          <span className="flex h-5 w-5 items-center justify-center rounded-full border-2 border-blue-600 bg-white text-blue-700 shadow-sm transition-transform hover:scale-110">
+          <span className="flex h-5 w-5 items-center justify-center rounded-full border-2 border-blue-600 bg-white text-blue-700 shadow-xs transition-transform hover:scale-110">
             <GripVertical className="h-3 w-3" />
           </span>
         </button>
@@ -1074,7 +1074,7 @@ function CombinationBadges({
   return (
     <>
       {state.isBestPrice && (
-        <Badge className={cn("inline-flex items-center gap-1 rounded-full border border-green-400 bg-green-50 py-0.5 font-semibold text-green-800 shadow-sm", spacing)}>
+        <Badge className={cn("inline-flex items-center gap-1 rounded-full border border-green-400 bg-green-50 py-0.5 font-semibold text-green-800 shadow-xs", spacing)}>
           <Euro className="h-3 w-3" />
           Bestpreis
         </Badge>
@@ -1190,7 +1190,7 @@ function CombinationResultListItem({
         <button
           ref={resultRef}
           type="button"
-          className="pointer-events-none peer absolute inset-0 z-0 w-full text-left focus-visible:outline-none"
+          className="pointer-events-none peer absolute inset-0 z-0 w-full text-left focus-visible:outline-hidden"
           onClick={onSelect}
           aria-pressed={active}
           aria-label="Diese Hin- und Rückfahrt auswählen"
@@ -1292,7 +1292,7 @@ function CombinationResultListItem({
           {onDismiss && (
             <button
               type="button"
-              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-900 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-blue-500"
               onClick={onDismiss}
               aria-label="Verbindungsübersicht schließen"
               title="Verbindungsübersicht schließen"
@@ -1442,7 +1442,7 @@ function LazyCombinationListPlaceholder({
   return (
     <article
       className={cn(
-        "overflow-hidden rounded-lg border bg-white shadow-sm ring-2",
+        "overflow-hidden rounded-lg border bg-white shadow-xs ring-2",
         manuallySelected
           ? "border-blue-500 ring-0"
           : "border-dashed border-blue-300 ring-blue-500 ring-offset-1"
@@ -2022,7 +2022,7 @@ function CombinationComparisonPanel({
 
   return (
     <>
-    <section className="overflow-hidden border-y border-gray-200 bg-white sm:rounded-lg sm:border sm:shadow-sm">
+    <section className="overflow-hidden border-y border-gray-200 bg-white sm:rounded-lg sm:border sm:shadow-xs">
       <header className="flex items-start justify-between gap-2 border-b border-blue-100 bg-blue-50/70 px-4 py-4 sm:items-center sm:gap-3 sm:px-5">
         <div className="min-w-0 flex-1">
           <div className="text-xs font-semibold uppercase tracking-wide text-blue-700">Hin- und Rückfahrt</div>
@@ -2037,7 +2037,7 @@ function CombinationComparisonPanel({
             {visibleCombinations.length} {visibleCombinations.length === 1 ? "Reisekombination" : "Reisekombinationen"}
           </p>
         </div>
-        <div className="shrink-0 self-start rounded-lg border border-green-200 bg-green-50 px-2 py-1.5 shadow-sm sm:self-center sm:px-4 sm:py-2 sm:text-right">
+        <div className="shrink-0 self-start rounded-lg border border-green-200 bg-green-50 px-2 py-1.5 shadow-xs sm:self-center sm:px-4 sm:py-2 sm:text-right">
           <div className="text-[10px] font-medium text-green-700 sm:text-xs">Günstigster Gesamtpreis</div>
           <div className="mt-0.5 flex items-baseline gap-1 text-green-800 sm:justify-end">
             <span className="text-xs font-semibold sm:text-sm">ab</span>
@@ -2055,9 +2055,9 @@ function CombinationComparisonPanel({
             aria-selected={mobileResultsView === "list"}
             aria-controls="mobile-combination-list-panel"
             className={cn(
-              "inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-3 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1",
+              "inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-3 text-sm font-semibold transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1",
               mobileResultsView === "list"
-                ? "bg-white text-blue-800 shadow-sm"
+                ? "bg-white text-blue-800 shadow-xs"
                 : "text-gray-600 hover:bg-white/70 hover:text-blue-700"
             )}
             onClick={() => setMobileResultsView("list")}
@@ -2072,9 +2072,9 @@ function CombinationComparisonPanel({
             aria-selected={mobileResultsView === "matrix"}
             aria-controls="mobile-combination-matrix-panel"
             className={cn(
-              "inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-3 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1",
+              "inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-3 text-sm font-semibold transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1",
               mobileResultsView === "matrix"
-                ? "bg-white text-blue-800 shadow-sm"
+                ? "bg-white text-blue-800 shadow-xs"
                 : "text-gray-600 hover:bg-white/70 hover:text-blue-700"
             )}
             onClick={() => setMobileResultsView("matrix")}
@@ -2140,7 +2140,7 @@ function CombinationComparisonPanel({
       id="mobile-combination-list-panel"
       ref={combinationListSectionRef}
       className={cn(
-        "mt-4 scroll-mt-4 overflow-hidden border-y border-gray-200 bg-white sm:rounded-lg sm:border sm:shadow-sm",
+        "mt-4 scroll-mt-4 overflow-hidden border-y border-gray-200 bg-white sm:rounded-lg sm:border sm:shadow-xs",
         mobileResultsView === "matrix" && "hidden lg:block"
       )}
     >
@@ -2305,7 +2305,7 @@ function CombinationComparisonPanel({
       <button
         type="button"
         className={cn(
-          "left-1/2 z-50 hidden -translate-x-1/2 items-center gap-2 rounded-full border border-blue-200 bg-white px-4 py-2 text-xs font-semibold text-blue-700 shadow-md transition-colors hover:border-blue-300 hover:bg-blue-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 lg:inline-flex",
+          "left-1/2 z-50 hidden -translate-x-1/2 items-center gap-2 rounded-full border border-blue-200 bg-white px-4 py-2 text-xs font-semibold text-blue-700 shadow-md transition-colors hover:border-blue-300 hover:bg-blue-50 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-blue-500 lg:inline-flex",
           isInlineMatrixCaptured
             ? "fixed top-3"
             : "absolute top-0 -translate-y-1/2"
@@ -2329,7 +2329,7 @@ function CombinationComparisonPanel({
       <div
         ref={inlineMatrixViewportRef}
         className={cn(
-          "w-full border-y border-gray-200 bg-gray-50 transition-[width,height,margin-left] duration-500 ease-out sm:rounded-lg sm:border sm:shadow-sm motion-reduce:transition-none",
+          "w-full border-y border-gray-200 bg-gray-50 transition-[width,height,margin-left] duration-500 ease-out sm:rounded-lg sm:border sm:shadow-xs motion-reduce:transition-none",
           shouldOfferExpandedMatrix && "xl:sticky xl:top-[2dvh]",
           isInlineMatrixCaptured && "xl:z-30 xl:flex xl:h-[96dvh] xl:flex-col"
         )}
@@ -2692,7 +2692,7 @@ function TravelCombinationsPlaceholder({
 
   return (
     <div className="flex flex-col gap-4" aria-label="Reisekombinationen werden vorbereitet" aria-busy="true">
-      <section className="overflow-hidden border-y border-gray-200 bg-white sm:rounded-lg sm:border sm:shadow-sm">
+      <section className="overflow-hidden border-y border-gray-200 bg-white sm:rounded-lg sm:border sm:shadow-xs">
         <header className="flex items-start justify-between gap-2 border-b border-blue-100 bg-blue-50/70 px-4 py-4 sm:items-center sm:gap-3 sm:px-5">
           <div className="min-w-0 flex-1">
             <div className="text-xs font-semibold uppercase tracking-wide text-blue-700">Hin- und Rückfahrt</div>
@@ -2716,7 +2716,7 @@ function TravelCombinationsPlaceholder({
 
         <div className="border-b border-blue-100 bg-white p-2 lg:hidden">
           <div className="grid grid-cols-2 rounded-lg bg-gray-100 p-1" aria-hidden="true">
-            <div className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-white px-3 text-sm font-semibold text-blue-800 shadow-sm">
+            <div className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-white px-3 text-sm font-semibold text-blue-800 shadow-xs">
               <Train className="h-4 w-4" /> Liste
             </div>
             <div className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-3 text-sm font-semibold text-gray-600">
@@ -2751,10 +2751,10 @@ function TravelCombinationsPlaceholder({
               <div className="absolute left-0 right-0 top-5 h-1 rounded bg-blue-100 sm:top-12" />
               <div className="absolute left-[18%] right-[24%] top-5 h-1 rounded bg-blue-300 sm:top-12" />
               <span className="absolute left-[18%] top-1 flex h-8 w-8 -translate-x-1/2 items-center justify-center rounded-full sm:top-8">
-                <span className="h-5 w-5 rounded-full border-2 border-white bg-blue-300 shadow-sm" />
+                <span className="h-5 w-5 rounded-full border-2 border-white bg-blue-300 shadow-xs" />
               </span>
               <span className="absolute right-[24%] top-1 flex h-8 w-8 translate-x-1/2 items-center justify-center rounded-full sm:top-8">
-                <span className="h-5 w-5 rounded-full border-2 border-blue-300 bg-white shadow-sm" />
+                <span className="h-5 w-5 rounded-full border-2 border-blue-300 bg-white shadow-xs" />
               </span>
               <div className="absolute left-1/2 top-[3rem] h-3 w-16 -translate-x-1/2 animate-pulse rounded bg-gray-200 sm:top-[4.9rem]" />
               <div className="absolute bottom-0 left-0">
@@ -2786,7 +2786,7 @@ function TravelCombinationsPlaceholder({
         </div>
       </section>
 
-      <section className="overflow-hidden border-y border-gray-200 bg-white sm:rounded-lg sm:border sm:shadow-sm">
+      <section className="overflow-hidden border-y border-gray-200 bg-white sm:rounded-lg sm:border sm:shadow-xs">
         <div className="flex flex-col gap-3 border-b border-blue-200 bg-blue-50 px-4 py-3 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <div className="flex items-center gap-2 text-sm font-semibold text-blue-900">
@@ -2817,7 +2817,7 @@ function TravelCombinationsPlaceholder({
         </div>
       </section>
 
-      <section className="hidden overflow-hidden border-y border-gray-200 bg-gray-50 pt-4 sm:rounded-lg sm:border sm:shadow-sm lg:block" aria-hidden="true">
+      <section className="hidden overflow-hidden border-y border-gray-200 bg-gray-50 pt-4 sm:rounded-lg sm:border sm:shadow-xs lg:block" aria-hidden="true">
         <div className="border-b border-gray-200 px-4 pb-3 text-sm font-semibold text-gray-800">Preismatrix</div>
         <div className="border-b border-gray-200 bg-gray-50 p-2">
           <InitialCombinationResultPlaceholder
