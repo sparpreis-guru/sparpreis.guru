@@ -131,6 +131,8 @@ Die Schreibbefehle funktionieren mit SQLite-WAL, sollten für eindeutig reproduz
 
 ## Docker
 
+Die Datenbankskripte werden außerhalb des Next.js-Standalone-Bundles direkt mit Node ausgeführt. Deshalb stellt das Dockerfile `better-sqlite3` zusätzlich unter seinem regulären Modulnamen bereit, auch wenn Turbopack das Paket nur über einen internen Alias referenziert. Beim Image-Build werden die Datenbankvorbereitung und Integritätsprüfung im fertigen Runtime-Image mit einer temporären, anschließend entfernten Datenbank geprüft. Ein fehlendes Modul oder eine nicht ladbare native SQLite-Bibliothek verhindert so bereits den Image-Build.
+
 Im Produktions-Image steht das Wartungsskript direkt zur Verfügung. Da der schlanke Runtime-Container keinen pnpm-Wrapper benötigt, werden Befehle dort mit Node ausgeführt:
 
 ```bash
