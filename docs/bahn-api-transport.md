@@ -32,16 +32,17 @@ Deployment muss nach Übernahme der Änderung separat geprüft werden.
 
 ## Gemeinsamer Client
 
-`app/api/search-prices/bahn-http.ts` verwendet explizite TLS-Gruppen statt der
-alten Begrenzung auf TLS 1.2. Seit der erneuten Blockierung am 05.11.2026
-verwenden alle unterstützten Runtimes die klassische Liste
-`X25519:P-256:P-384`. Die zuvor auf OpenSSL 3.5+ verwendete hybride Liste
-`X25519MLKEM768:X25519:P-384:P-256` wird nicht mehr angeboten. TLS 1.3 bleibt
-möglich; TLS-Versionen, Cipher-Suites und Zertifikatsprüfung bleiben
-unverändert. Der hybride Postquanten-Schlüsselaustausch entfällt bei diesem
-auf Bahn-Abfragen begrenzten Client. Eine ältere Node-Runtime wurde dabei
-nicht live getestet. Die früheren Konfigurationen und Vergleichsergebnisse
-sind unten als Verlauf dokumentiert.
+`app/api/search-prices/bahn-http.ts` verwendet seit dem Vergleich am
+17.12.2026 TLS 1.3 als Mindestversion und die Standardgruppen von
+Node/OpenSSL. Die bislang explizite klassische Gruppenliste
+`X25519:P-256:P-384` entfällt; der hybride Schlüsselaustausch ist wieder
+möglich, soweit die jeweilige Runtime ihn standardmäßig anbietet.
+HTTP/1.1, IPv4, Cipher-Suites und Zertifikatsprüfung bleiben unverändert.
+TLS 1.2 wird für diesen Client nicht mehr ausgehandelt. Die Bahnhofssuche
+wurde mit dem neuen Profil lokal erfolgreich geprüft; die übrigen
+Endpunkte und andere Runtimes müssen noch separat bestätigt werden.
+Die früheren Konfigurationen und Vergleichsergebnisse sind unten als
+Verlauf dokumentiert.
 
 Die Konfiguration gilt nur für den auf `https://www.bahn.de` beschränkten
 Client, den Bahnhofssuche, Tagesbestpreis, Fahrplan und Rekonstruktion gemeinsam
@@ -144,6 +145,86 @@ TLS-Konfiguration in dieser lokalen Umgebung, keine konkrete Akamai-Regel
 und keine dauerhafte Freigabe. Linux-/Container- und Deployment-Zugriffe
 müssen separat geprüft werden. Die konfigurierbare Deployment-Sperre
 `DISABLE_PRICE_SEARCH` wird durch diese Transportänderung nicht aufgehoben.
+
+## Erneute Sperre am 17.12.2026
+
+Unter Windows mit Node 24.18.0, OpenSSL 3.5.7 und Undici 8.14.1
+lieferte der damalige Client erneut HTTP 403. Die Bahnhofssuche wurde sowohl
+mit der numerischen EVA-ID als auch mit dem Bahnhofsnamen geprüft; auch eine
+direkte Tagesbestpreisabfrage ohne Anwendungscache wurde blockiert.
+
+| Transport beziehungsweise Abfrage | Ergebnis |
+| --- | --- |
+| Gemeinsamer Client, Bahnhofssuche nach ID und Name | 403, JSON mit `OPS_BLOCKED` |
+| Gemeinsamer Client, Tagesbestpreis | 403, JSON mit `OPS_BLOCKED` |
+| Undici, Node/OpenSSL-Standardgruppen, HTTP/1.1 | 403 |
+| Nativer Node-HTTPS-Client, Standard-TLS | 403, JSON mit `OPS_BLOCKED` |
+| Undici, Standard-TLS und HTTP/2 | 403, JSON mit `OPS_BLOCKED` |
+| Früherer hybrider Gruppenstand aus Version 2.4.3 | 403, JSON mit `OPS_BLOCKED` |
+| Nativer HTTPS-Client mit Begrenzung auf TLS 1.2 (historische Konfiguration) | 403, JSON mit `OPS_BLOCKED` |
+| Öffentliche Startseite mit nativem Node-HTTPS-Client ohne Anwendungsheader | 403, HTML |
+
+Die instrumentierten HTTPS- und HTTP/2-Verbindungen handelten erfolgreich
+TLS 1.3 aus (beim historischen TLS-1.2-Test TLS 1.2); die
+Serverzertifikate wurden erfolgreich verifiziert.
+Die Antworten kamen von AkamaiGHost. Die Tests verwendeten normale
+DNS-Auflösung (mehrere Akamai-IPv4-Adressen im Verlauf), unveränderte
+Zertifikatsprüfung und einzelne gezielte Anfragen, keinen Lasttest.
+Ein Vergleich auf derselben Edge-Adresse wurde nicht vorgenommen.
+
+Damit ist ein TLS-Handshake-Fehler ausgeschlossen, eine konkrete
+Akamai-Sperrregel jedoch nicht bestimmt. Ein isolierter Vergleich mit
+Undici 8.12.3 war nicht möglich, da diese Version lokal nicht installiert
+war. Die Sperre beim nativen Node-HTTPS-Client spricht gegen einen Fehler
+ausschließlich in der neuen Undici-Version. Keine der zunächst geprüften
+Transportvarianten stellte den Zugriff wieder her.
+
+Die Produktivkonfiguration blieb bis zum folgenden Vergleich unverändert.
+Automatische Profilwechsel oder zusätzliche Wiederholungen werden nicht
+eingeführt. Der manuelle Vergleich mit
+`node scripts/check-bahn-transport.mjs` prüft sechs feste
+Transportprofile für die Bahnhofssuche, darunter die tatsächliche
+Anwendungskonfiguration, HTTP/1.1, HTTP/2 und TLS 1.3. Er protokolliert
+die verwendete Edge-Adresse, die ausgehandelte TLS-Version, ALPN, den
+Cipher, die Zertifikatsprüfung sowie den API-Status und gültige Treffer.
+Zwischen Anfragen liegen mindestens 3,5 Sekunden; bei HTTP 429 oder
+grundlegenden Netzwerkfehlern bricht der Vergleich ab.
+Mit `--list` lassen sich die Profile anzeigen, mit
+`--profile NAME` lässt sich ein einzelnes Profil auswählen.
+
+### Erfolgreicher TLS-1.3-Mindeststandard
+
+Der Nutzer führte den Vergleich mit Node 24.18.0, OpenSSL 3.5.7 und
+Undici 8.14.1 für die EVA-ID 8000115 aus. Bei den folgenden fünf
+Vergleichsabfragen blieb die Akamai-Adresse gleich (23.38.123.153).
+Alle Verbindungen handelten TLS 1.3 und `TLS_AES_256_GCM_SHA384` aus;
+die Zertifikatsprüfung war erfolgreich.
+
+| Transportprofil | HTTP-Status | Ergebnis |
+| --- | --- | --- |
+| Standardgruppen, HTTP/1.1 | 403 | OPS_BLOCKED |
+| Standardgruppen, HTTP/2 | 403 | OPS_BLOCKED |
+| Mindestversion TLS 1.3, Standardgruppen, HTTP/1.1 | 200 | ein passender Bahnhofstreffer |
+| Mindestversion TLS 1.3, Standardgruppen, HTTP/2 | 200 | ein passender Bahnhofstreffer |
+| Klassische Gruppen, HTTP/2 | 403 | OPS_BLOCKED |
+
+Der beobachtete Unterschied hängt mit der angebotenen
+TLS-Versionskonfiguration zusammen, nicht mit der ausgehandelten Version
+oder der HTTP-Version allein. Die interne Akamai-Regel ist weiterhin
+unbekannt. Der gemeinsame Client verwendet deshalb das erfolgreich
+geprüfte HTTP/1.1-Profil mit `minVersion: "TLSv1.3"` ohne eigene
+Gruppenliste. Es gibt keine automatische Rotation oder Wiederholung
+aufgrund von OPS_BLOCKED.
+
+Die Bahnhofssuche wurde mit dem isolierten Profil bestätigt; der
+geänderte gemeinsame Client einschließlich Tagesbestpreis, Fahrplan
+und Rekonstruktion ist noch per Live-Test zu bestätigen. Dafür prüft
+`node scripts/check-bahn-endpoints.mjs` die tatsächliche
+`fetchBahn`-Implementierung mit maximal fünf Anfragen auf den vier
+Endpunkten, ohne Anwendungs- oder Datenbankcache. Der Test bricht
+bei HTTP 429, OPS_BLOCKED oder Netzwerkfehlern ab und prüft auch
+die Antwortinhalte. Ein positives Ergebnis ist keine Garantie für
+andere Runtimes oder Linux-/Container-Deployments.
 
 ## Quellen
 

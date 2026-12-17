@@ -55,6 +55,10 @@ export async function GET(request: NextRequest) {
     if (error instanceof StationSearchUpstreamError) {
       logWarn(LOG_SCOPE, 'Bahn station search returned an upstream error', {
         status: error.status,
+        contentType: error.contentType ?? 'unknown',
+        opsBlocked: error.opsBlocked ?? 'unknown',
+        node: process.version,
+        openssl: process.versions.openssl,
       })
       return NextResponse.json(
         { results: [], error: 'Bahn API error' },
