@@ -1,5 +1,14 @@
 # Changelog
 
+## [2.5.1](https://github.com/sparpreis-guru/sparpreis.guru/compare/v2.5.0...v2.5.1) (2026-12-26)
+
+
+### Bug Fixes
+
+* **bahn:** require TLS 1.3 and improve upstream error diagnostics ([811f69c](https://github.com/sparpreis-guru/sparpreis.guru/commit/811f69c435223edca091bd7f3980df0b65bc447c))
+* **deps:** update dependencies and migrate to Tailwind 4 and Lucide 1 ([926ee20](https://github.com/sparpreis-guru/sparpreis.guru/commit/926ee2035bc30ee08f7b46343f4e8fad88c11264))
+* **docker:** ensure SQLite runtime dependency is available ([31aeaf9](https://github.com/sparpreis-guru/sparpreis.guru/commit/31aeaf9b8a302b7a7f5bbedc1e45f2036f688060))
+
 ## [2.5.0](https://github.com/sparpreis-guru/sparpreis.guru/compare/v2.4.3...v2.5.0) (2026-11-05)
 
 
