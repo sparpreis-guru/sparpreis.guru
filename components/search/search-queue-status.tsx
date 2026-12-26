@@ -93,7 +93,7 @@ export function SearchQueueStatus({
           <button
             type="button"
             className={cn(
-              "inline-flex min-w-0 max-w-full shrink items-center gap-1.5 rounded-md border border-amber-200 bg-amber-50 px-2 py-0.5 font-medium text-amber-900 transition-colors hover:border-amber-300 hover:bg-amber-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-1",
+              "inline-flex min-w-0 max-w-full shrink items-center gap-1.5 rounded-md border border-amber-200 bg-amber-50 px-2 py-0.5 font-medium text-amber-900 transition-colors hover:border-amber-300 hover:bg-amber-100 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-1",
               className
             )}
             aria-label={`${triggerLabel}. Mehr Informationen anzeigen`}

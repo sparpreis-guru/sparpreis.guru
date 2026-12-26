@@ -349,7 +349,7 @@ function TransferFact({
       type="button"
       className={cn(
         factClasses,
-        "group pointer-events-auto -mx-1.5 rounded px-1.5 py-1 text-left transition-colors hover:bg-blue-50 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1"
+        "group pointer-events-auto -mx-1.5 rounded px-1.5 py-1 text-left transition-colors hover:bg-blue-50 hover:text-blue-700 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1"
       )}
       onClick={(event) => {
         event.stopPropagation()
@@ -677,7 +677,7 @@ export function OneWayJourneySummary({
             <div className="hidden shrink-0 flex-wrap items-center gap-1.5 sm:flex">{desktopBadges}</div>
           </div>
           {priceInMobileHeader && (
-            <div className={cn("shrink-0 rounded-md border px-2 py-1 text-right shadow-sm sm:hidden", priceTone)} aria-label={priceLabel}>
+            <div className={cn("shrink-0 rounded-md border px-2 py-1 text-right shadow-xs sm:hidden", priceTone)} aria-label={priceLabel}>
               <span className="whitespace-nowrap text-lg font-bold leading-none tabular-nums">{priceContent}</span>
             </div>
           )}
@@ -711,7 +711,7 @@ export function OneWayJourneySummary({
         </div>
         <div
           className={cn(
-            "shrink-0 rounded-md border px-2 py-1 text-right shadow-sm sm:block sm:px-3",
+            "shrink-0 rounded-md border px-2 py-1 text-right shadow-xs sm:block sm:px-3",
             priceInMobileHeader ? "hidden" : "block",
             priceTone
           )}

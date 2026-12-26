@@ -12,7 +12,37 @@ interface BahnHttpResponse {
   ok: boolean
   getHeader: (name: string) => string | null
   text: () => Promise<string>
+  checkOpsBlocked: () => Promise<boolean | null>
   json: <T = unknown>() => Promise<T>
+}
+
+// Consume only a bounded error body. A truncated or unavailable body is inconclusive.
+async function checkOpsBlocked(response: Awaited<ReturnType<typeof undiciFetch>>): Promise<boolean | null> {
+  if (!response.body) return null
+  const reader = response.body.getReader()
+  let expired = false
+  const timeout = setTimeout(() => {
+    expired = true
+    void reader.cancel().catch(() => {})
+  }, 2000)
+  try {
+    const decoder = new TextDecoder()
+    let remaining = 8192
+    let prefix = ""
+    while (remaining > 0) {
+      const { done, value } = await reader.read()
+      if (done) return expired ? null : false
+      prefix += decoder.decode(value.subarray(0, remaining), { stream: true })
+      if (prefix.includes("OPS_BLOCKED")) return true
+      remaining -= value.length
+    }
+    return null
+  } catch {
+    return null
+  } finally {
+    clearTimeout(timeout)
+    void reader.cancel().catch(() => {})
+  }
 }
 
 const TEMPORARY_NETWORK_ERROR_CODES = new Set([
@@ -37,8 +67,6 @@ export function isTemporaryBahnNetworkError(error: unknown): boolean {
   return typeof code === "string" && TEMPORARY_NETWORK_ERROR_CODES.has(code)
 }
 
-const bahnKeyExchangeGroups = "X25519:P-256:P-384"
-
 const bahnAgent = new Agent({
   // Undici 8 enables HTTP/2 by default. Preserve the previous HTTP/1.1-only
   // behavior used by the scoped bahn.de TLS workaround.
@@ -47,11 +75,11 @@ const bahnAgent = new Agent({
     // Some local Windows/Node setups select an unreachable Akamai IPv6 route
     // for bahn.de and never fall back to the working IPv4 addresses.
     family: 4,
-    // The previous hybrid groups now receive OPS_BLOCKED. Use the classical
-    // list verified against all four endpoints, including on OpenSSL 3.5+.
-    // TLS versions, cipher suites and certificate verification stay unchanged.
-    // Reproduction and limitations: docs/bahn-api-transport.md.
-    ecdhCurve: bahnKeyExchangeGroups,
+    // Both standard HTTP/1.1 and HTTP/2 clients succeeded when TLS 1.3 was
+    // the minimum version. Keep OpenSSL's default groups and cipher suites;
+    // do not weaken certificate verification or retry with other profiles.
+    // Reproduction and verification scope: docs/bahn-api-transport.md.
+    minVersion: "TLSv1.3",
   },
   keepAliveTimeout: 10_000,
   keepAliveMaxTimeout: 60_000,
@@ -84,6 +112,7 @@ export async function fetchBahn(url: string, options: BahnHttpOptions = {}): Pro
       ok: response.ok,
       getHeader: (name: string) => response.headers.get(name),
       text: () => response.text(),
+      checkOpsBlocked: () => checkOpsBlocked(response),
       json: <T = unknown>() => response.json() as Promise<T>,
     }
   } finally {

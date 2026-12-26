@@ -97,7 +97,7 @@ export function FlexpreisBasisSelector({ comparison, isLoading, onChange, showEx
           <p id={noteId}>Andere tarifliche Streckenführungen oder Produktklassen können zu abweichenden Flexpreisen führen.</p>
         </div>
         <details className="group mt-1">
-          <summary className="flex min-h-9 w-fit cursor-pointer list-none items-center gap-1.5 rounded-sm text-xs font-medium text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 [&::-webkit-details-marker]:hidden">
+          <summary className="flex min-h-9 w-fit cursor-pointer list-none items-center gap-1.5 rounded-sm text-xs font-medium text-blue-700 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-blue-600 [&::-webkit-details-marker]:hidden">
             Hinweise zum Reiseweg
             <ChevronDown className="h-3.5 w-3.5 transition-transform group-open:rotate-180 motion-reduce:transition-none" aria-hidden="true" />
           </summary>

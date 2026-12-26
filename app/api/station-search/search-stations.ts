@@ -34,7 +34,11 @@ export interface StationSearchOutcome {
 export class StationSearchUpstreamError extends Error {
   readonly status: number
 
-  constructor(status: number) {
+  constructor(
+    status: number,
+    readonly contentType: string | null,
+    readonly opsBlocked: boolean | null,
+  ) {
     super(`Station search upstream returned HTTP ${status}`)
     this.name = 'StationSearchUpstreamError'
     this.status = status
@@ -87,7 +91,9 @@ async function fetchStationsFromBahn(query: string): Promise<BahnStation[]> {
     }
 
     if (!response.ok) {
-      throw new StationSearchUpstreamError(response.status)
+      const contentType = response.getHeader('content-type')?.split(';')[0].trim().slice(0, 100) || null
+      const opsBlocked = await response.checkOpsBlocked().catch(() => null)
+      throw new StationSearchUpstreamError(response.status, contentType, opsBlocked)
     }
 
     return response.json<BahnStation[]>()

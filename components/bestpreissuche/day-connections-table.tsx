@@ -62,7 +62,7 @@ export function ConnectionsTable({
   }
 
   return (
-    <section className={embedded && !isFlexpreisComparison ? "overflow-hidden bg-white" : "overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm"} aria-label={isFlexpreisComparison ? "Bestpreise der Verbindungssuche" : "Verbindungen"}>
+    <section className={embedded && !isFlexpreisComparison ? "overflow-hidden bg-white" : "overflow-hidden rounded-lg border border-gray-200 bg-white shadow-xs"} aria-label={isFlexpreisComparison ? "Bestpreise der Verbindungssuche" : "Verbindungen"}>
       <header className={`border-b px-4 py-3 ${isFlexpreisComparison ? "border-gray-200 bg-slate-50" : "border-blue-200 bg-blue-50"}`}>
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div>
@@ -156,7 +156,7 @@ export function ConnectionsTable({
           const mobileMetadataBadges = isBestPrice || isRecommended ? (
             <>
               {isBestPrice && (
-                <Badge className="rounded-full border border-green-400 bg-green-100 font-semibold text-green-800 shadow-sm">
+                <Badge className="rounded-full border border-green-400 bg-green-100 font-semibold text-green-800 shadow-xs">
                   <Euro className="mr-1 h-3 w-3" /> Bestpreis
                 </Badge>
               )}
@@ -166,7 +166,7 @@ export function ConnectionsTable({
           const metadataBadges = hasMetadataBadges ? (
             <>
               {isBestPrice && (
-                <Badge className="rounded-full border border-green-400 bg-green-100 font-semibold text-green-800 shadow-sm">
+                <Badge className="rounded-full border border-green-400 bg-green-100 font-semibold text-green-800 shadow-xs">
                   <Euro className="mr-1 h-3 w-3" /> Bestpreis
                 </Badge>
               )}
@@ -250,7 +250,7 @@ function RecommendationBadge({ explanation }: { explanation?: string }) {
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <Badge className="cursor-help rounded-full border border-amber-400 bg-amber-100 font-semibold text-amber-800 shadow-sm">
+        <Badge className="cursor-help rounded-full border border-amber-400 bg-amber-100 font-semibold text-amber-800 shadow-xs">
           <Star className="mr-1 h-3 w-3" /> Empfohlen
         </Badge>
       </PopoverTrigger>

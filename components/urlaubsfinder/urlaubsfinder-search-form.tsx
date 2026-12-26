@@ -111,7 +111,7 @@ const DESTINATION_PRESETS = [
   },
 ]
 
-const destinationActionClass = "inline-flex min-h-7 items-center justify-center rounded-md px-2 text-xs font-medium text-blue-700 transition-colors hover:bg-blue-50 hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:text-gray-400"
+const destinationActionClass = "inline-flex min-h-7 items-center justify-center rounded-md px-2 text-xs font-medium text-blue-700 transition-colors hover:bg-blue-50 hover:text-blue-800 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:text-gray-400"
 
 function normalizeDiscount(art: string, klasse: string): { art: string; klasse: string } {
   const normalizedArt =
@@ -555,7 +555,7 @@ export function UrlauberfinderSearchForm({
   }`
 
   return (
-    <div className="w-full bg-white p-3 sm:rounded-xl sm:border sm:border-gray-200 sm:p-5 sm:shadow-sm">
+    <div className="w-full bg-white p-3 sm:rounded-xl sm:border sm:border-gray-200 sm:p-5 sm:shadow-xs">
       <DateTimeControlStyle />
       <div className="mb-5 flex items-start justify-between gap-3">
         <div>
@@ -607,7 +607,7 @@ export function UrlauberfinderSearchForm({
               aria-describedby={homeError ? "home-station-error" : undefined}
             />
             {homeError && (
-              <div id="home-station-error" role="alert" className="absolute z-50 w-full mt-1 bg-amber-50 border border-amber-300 rounded-md shadow-sm p-2">
+              <div id="home-station-error" role="alert" className="absolute z-50 w-full mt-1 bg-amber-50 border border-amber-300 rounded-md shadow-xs p-2">
                 <p className="text-xs text-amber-800 flex items-center gap-1">
                   <AlertTriangle className="w-3 h-3" />
                   {homeError}
@@ -660,7 +660,7 @@ export function UrlauberfinderSearchForm({
           role="group"
           aria-labelledby="destinations-heading"
           aria-describedby={selectedDestinations.length === 0 ? "destinations-error" : "destinations-hint"}
-          className="rounded-xl border border-gray-200 bg-white p-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:p-4"
+          className="rounded-xl border border-gray-200 bg-white p-3 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring sm:p-4"
         >
           <div className="mb-3 flex items-center justify-between gap-2">
             <h3 id="destinations-heading" className="text-md flex items-center gap-2 font-semibold text-gray-700">
@@ -685,7 +685,7 @@ export function UrlauberfinderSearchForm({
                   type="button"
                   onClick={() => togglePreset(preset.names)}
                   aria-pressed={allSelected ? true : partlySelected ? "mixed" : false}
-                  className={`inline-flex min-h-7 items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
+                  className={`inline-flex min-h-7 items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
                     allSelected || partlySelected ? preset.selectedClass : preset.idleClass
                   } ${partlySelected && !allSelected ? "border-dashed" : ""}`}
                 >
@@ -698,7 +698,7 @@ export function UrlauberfinderSearchForm({
               type="button"
               onClick={() => setSelectedDestinations(ICE_STATIONS.map(s => s.name))}
               disabled={selectedDestinations.length === ICE_STATIONS.length}
-              className="inline-flex min-h-7 items-center gap-1 rounded-full border border-gray-300 bg-gray-50 px-2.5 py-1 text-xs font-medium text-gray-600 transition-colors hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50"
+              className="inline-flex min-h-7 items-center gap-1 rounded-full border border-gray-300 bg-gray-50 px-2.5 py-1 text-xs font-medium text-gray-600 transition-colors hover:bg-gray-100 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50"
             >
               <span aria-hidden="true">✓</span>
               Alle Ziele
@@ -707,7 +707,7 @@ export function UrlauberfinderSearchForm({
               type="button"
               onClick={() => setSelectedDestinations([])}
               disabled={selectedDestinations.length === 0}
-              className="inline-flex min-h-7 items-center gap-1 rounded-full border border-red-200 bg-red-50 px-2.5 py-1 text-xs font-medium text-red-700 transition-colors hover:bg-red-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50"
+              className="inline-flex min-h-7 items-center gap-1 rounded-full border border-red-200 bg-red-50 px-2.5 py-1 text-xs font-medium text-red-700 transition-colors hover:bg-red-100 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50"
             >
               <span aria-hidden="true">✕</span>
               Auswahl leeren
@@ -753,7 +753,7 @@ export function UrlauberfinderSearchForm({
                               ? prev.filter(name => name !== station.name)
                               : [...prev, station.name]
                           )}
-                          className={`inline-flex min-h-7 items-center rounded-full border px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
+                          className={`inline-flex min-h-7 items-center rounded-full border px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
                             checked
                               ? "border-blue-600 bg-blue-600 text-white hover:bg-blue-700"
                               : "border-gray-300 bg-white text-gray-700 hover:border-blue-400 hover:text-blue-700"
@@ -777,7 +777,7 @@ export function UrlauberfinderSearchForm({
               <button
                 type="button"
                 className={`min-h-11 rounded-md px-3 py-2 text-sm font-semibold transition ${
-                  !includeReturnDate ? "bg-white text-blue-700 shadow-sm" : "text-gray-600 hover:text-gray-900"
+                  !includeReturnDate ? "bg-white text-blue-700 shadow-xs" : "text-gray-600 hover:text-gray-900"
                 }`}
                 onClick={() => setIncludeReturnDate(false)}
                 aria-pressed={!includeReturnDate}
@@ -787,7 +787,7 @@ export function UrlauberfinderSearchForm({
               <button
                 type="button"
                 className={`min-h-11 rounded-md px-3 py-2 text-sm font-semibold transition ${
-                  includeReturnDate ? "bg-white text-blue-700 shadow-sm" : "text-gray-600 hover:text-gray-900"
+                  includeReturnDate ? "bg-white text-blue-700 shadow-xs" : "text-gray-600 hover:text-gray-900"
                 }`}
                 onClick={() => setIncludeReturnDate(true)}
                 aria-pressed={includeReturnDate}
@@ -897,10 +897,10 @@ export function UrlauberfinderSearchForm({
           onTransferTimeChange={setUmstiegszeit}
         />
 
-        <div className="sticky bottom-2 z-30 rounded-xl border border-gray-200 bg-white/95 p-2 shadow-lg backdrop-blur sm:static sm:border-0 sm:bg-transparent sm:p-0 sm:shadow-none">
+        <div className="sticky bottom-2 z-30 rounded-xl border border-gray-200 bg-white/95 p-2 shadow-lg backdrop-blur-sm sm:static sm:border-0 sm:bg-transparent sm:p-0 sm:shadow-none">
           <Button
             type="submit"
-            className="h-auto min-h-11 w-full whitespace-normal rounded-lg bg-blue-600 px-4 py-3 font-semibold text-white shadow-sm hover:bg-blue-700 sm:px-6"
+            className="h-auto min-h-11 w-full whitespace-normal rounded-lg bg-blue-600 px-4 py-3 font-semibold text-white shadow-xs hover:bg-blue-700 sm:px-6"
           >
             <Search className="h-4 w-4" aria-hidden="true" />
             {isSearching ? "Neue Suche starten" : "Günstige Ziele finden"}

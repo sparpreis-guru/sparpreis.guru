@@ -4,7 +4,7 @@ import { registerHooks } from 'node:module'
 import { readFileSync, existsSync, statSync } from 'node:fs'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { resolve, dirname } from 'node:path'
-import ts from 'typescript'
+import { transformSync } from 'esbuild'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 
@@ -114,8 +114,8 @@ registerHooks({
       source:'export const fetchBahn=(...args)=>globalThis.__mockFlexFetch(...args); export const isTemporaryBahnNetworkError=()=>false'}
     if(url.startsWith(pathToFileURL(root).href)&&!url.includes('/node_modules/')) {
       if(url.endsWith('.json?esm')) return {format:'module',shortCircuit:true,source:'export default '+readFileSync(fileURLToPath(url),'utf8')}
-      if(/\.tsx?$/.test(url)) return {format:'module',shortCircuit:true,source:ts.transpileModule(readFileSync(fileURLToPath(url),'utf8'),
-        {fileName:fileURLToPath(url),compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX}}).outputText}
+      if(/\.tsx?$/.test(url)) return {format:'module',shortCircuit:true,source:transformSync(readFileSync(fileURLToPath(url),'utf8'),
+        {sourcefile:fileURLToPath(url),loader:url.endsWith('.tsx')?'tsx':'ts',format:'esm',target:'es2022',jsx:'automatic'}).code}
     }
     return next(url,context)
   }
@@ -847,7 +847,11 @@ test('disabled search overlay explains the block and keeps the underlying page i
     assert.match(html,/<div inert="" aria-hidden="true"[^>]*><form>/)
     assert.match(html,/role="dialog"/)
     assert.match(html,/aria-modal="true"/)
-    assert.match(html,/backdrop-blur-sm/)
+    assert.match(html,/backdrop-blur-xs/)
+    const titleId=html.match(/aria-labelledby="([^"]+)"/)?.[1]
+    const descriptionId=html.match(/aria-describedby="([^"]+)"/)?.[1]
+    assert.ok(titleId && html.includes(`<h2 id="${titleId}"`),'dialog label references the rendered heading')
+    assert.ok(descriptionId && html.includes(`<p id="${descriptionId}"`),'dialog description references the rendered paragraph')
     assert.match(html,new RegExp(label))
   }
 })

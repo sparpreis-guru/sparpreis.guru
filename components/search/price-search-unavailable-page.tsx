@@ -3,7 +3,7 @@
 import type { ReactNode } from "react"
 import { useId, useRef } from "react"
 import * as Dialog from "@radix-ui/react-dialog"
-import { ArrowRight, Github, ShieldAlert } from "lucide-react"
+import { ArrowRight, CodeXml, ShieldAlert } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 export function PriceSearchUnavailablePage({ children }: { children: ReactNode }) {
@@ -19,13 +19,13 @@ export function PriceSearchUnavailablePage({ children }: { children: ReactNode }
       </div>
 
       <Dialog.Root open>
-        <Dialog.Overlay className="fixed inset-0 z-[3000] overflow-y-auto overscroll-contain bg-slate-900/25 backdrop-blur-sm">
+        <Dialog.Overlay className="fixed inset-0 z-[3000] overflow-y-auto overscroll-contain bg-slate-900/25 backdrop-blur-xs">
           <div className="flex min-h-full items-center justify-center px-4 py-8 sm:p-8">
             <Dialog.Content
               aria-modal="true"
               aria-labelledby={titleId}
               aria-describedby={descriptionId}
-              className="w-full max-w-lg rounded-2xl bg-white shadow-2xl outline-none"
+              className="w-full max-w-lg rounded-2xl bg-white shadow-2xl outline-hidden"
               onOpenAutoFocus={(event) => {
                 event.preventDefault()
                 titleRef.current?.focus()
@@ -35,8 +35,10 @@ export function PriceSearchUnavailablePage({ children }: { children: ReactNode }
             >
               <div className="p-6 sm:p-8">
                 <ShieldAlert className="mb-5 h-8 w-8 text-amber-600" strokeWidth={1.75} aria-hidden="true" />
-                <Dialog.Title id={titleId} ref={titleRef} tabIndex={-1} className="text-xl font-semibold leading-tight text-gray-900 outline-none sm:text-2xl">
-                  Preisabfragen machen gerade Pause
+                <Dialog.Title id={titleId} asChild>
+                  <h2 id={titleId} ref={titleRef} tabIndex={-1} className="text-xl font-semibold leading-tight text-gray-900 outline-hidden sm:text-2xl">
+                    Preisabfragen machen gerade Pause
+                  </h2>
                 </Dialog.Title>
                 <Dialog.Description id={descriptionId} className="mt-3 text-sm leading-relaxed text-gray-600">
                   Akamai, der CDN der Deutschen Bahn, blockiert aktuell die Bahn-Abfragen unseres Servers.
@@ -51,7 +53,7 @@ export function PriceSearchUnavailablePage({ children }: { children: ReactNode }
                   </p>
                   <Button asChild size="lg" className="mt-4 w-full whitespace-normal bg-blue-600 px-4 text-white hover:bg-blue-700">
                     <a href="https://github.com/sparpreis-guru/sparpreis.guru">
-                      <Github aria-hidden="true" />
+                      <CodeXml aria-hidden="true" />
                       Anleitung auf GitHub
                       <ArrowRight aria-hidden="true" />
                     </a>

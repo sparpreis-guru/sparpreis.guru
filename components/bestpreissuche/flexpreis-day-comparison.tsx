@@ -32,7 +32,7 @@ function QuoteRow({ quote, routeLabel, comparison = false, basis, origin, destin
     {productClass && <Badge className="rounded-full border border-gray-200 bg-gray-50 font-medium text-gray-700 shadow-none">{getFlexpreisProductLabel(productClass)}</Badge>}
   </>
   return (
-    <article className="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm">
+    <article className="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-xs">
       {isPending && <span className="sr-only" role="status">Flexpreis wird geprüft …</span>}
       <OneWayJourneySummary
         journey={journey}
@@ -121,7 +121,7 @@ export function FlexpreisDayComparison({ data, onCheckMore, isPending = false, i
         </p>}
       </div>
       <details className="group border-t border-gray-200">
-        <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 px-4 py-2 text-xs font-medium text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-600 [&::-webkit-details-marker]:hidden">
+        <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 px-4 py-2 text-xs font-medium text-blue-700 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-600 [&::-webkit-details-marker]:hidden">
           <Info className="h-4 w-4 text-gray-500" aria-hidden="true" />
           <span className="flex-1">Hinweise zur Flexpreis-Ermittlung</span>
           <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180 motion-reduce:transition-none" aria-hidden="true" />

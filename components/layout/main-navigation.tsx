@@ -45,7 +45,7 @@ export function MainNavigation({ active, showUrlaubsfinder = true, variant = "de
               href={item.href}
               className={`rounded-md px-3 py-2 text-sm font-semibold transition-colors ${
                 isActive
-                  ? "bg-white text-blue-700 shadow-sm ring-1 ring-gray-200"
+                  ? "bg-white text-blue-700 shadow-xs ring-1 ring-gray-200"
                   : "text-gray-600 hover:bg-white/80 hover:text-blue-700"
               }`}
             >
