@@ -1,0 +1,12 @@
+:root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; background: Canvas; color: CanvasText; }
+main { max-width: 700px; margin: auto; padding: max(28px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom)); }
+header span { font-weight: 700; }
+h1 { margin: 10px 0 16px; font-size: 1.8rem; letter-spacing: -.04em; }
+p { line-height: 1.5; }
+.actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 10px; margin: 20px 0; }
+button { min-height: 48px; border: 1px solid GrayText; border-radius: 9px; font: inherit; font-weight: 600; background: ButtonFace; color: ButtonText; }
+button:disabled { opacity: .45; }
+label { display: block; font-size: .9rem; font-weight: 600; margin-bottom: 8px; }
+textarea { display: block; width: 100%; padding: 12px; font: .78rem/1.5 ui-monospace, monospace; background: Field; color: FieldText; border: 1px solid GrayText; border-radius: 9px; resize: vertical; }

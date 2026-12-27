@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>sparpreis.guru API-Probe</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main>
+      <header><span>sparpreis.guru</span><h1>Mobile API-Probe</h1></header>
+      <p>Plattform: <strong id="platform">…</strong></p>
+      <p>Direkte, einmalige Testabfragen an die Bahn und ein separater lokaler SQLite-Test. Kein zentraler Server, keine automatische Wiederholung.</p>
+      <div class="actions">
+        <button id="run" disabled>Bahn-API testen</button>
+        <button id="sqlite" disabled>SQLite testen</button>
+      </div>
+      <p id="status" role="status" aria-live="polite">Bereit. Die API-Abfragen starten erst nach Antippen.</p>
+      <label for="report">Diagnosebericht (zum Kopieren)</label>
+      <textarea id="report" readonly spellcheck="false" rows="18"></textarea>
+    </main>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

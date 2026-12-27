@@ -1,0 +1,92 @@
+name: Standalone mobile probe
+
+on:
+  push:
+    branches:
+      - standalone-apps-dev
+    paths:
+      - 'mobile/probe/**'
+      - 'lib/shared/berlin-date.ts'
+      - '.github/workflows/mobile-probe.yml'
+      - '.dockerignore'
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  web-compatibility:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Verify the existing Docker distribution (without publishing)
+        run: docker build --tag sparpreis-guru:mobile-probe-check .
+
+  android:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mobile/probe
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install dependencies
+        run: corepack pnpm install --frozen-lockfile
+      - name: Test and build web assets
+        run: |
+          corepack pnpm test
+          corepack pnpm build
+      - name: Generate native Android project
+        run: corepack pnpm exec cap add android
+      - name: Install Android SDK
+        run: sdkmanager 'platforms;android-36' 'build-tools;36.0.0'
+      - name: Build debug APK
+        working-directory: mobile/probe/android
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sparpreis-guru-mobile-probe-android
+          path: mobile/probe/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
+
+  ios:
+    runs-on: macos-26
+    defaults:
+      run:
+        working-directory: mobile/probe
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - name: Install dependencies
+        run: corepack pnpm install --frozen-lockfile
+      - name: Build web assets
+        run: corepack pnpm build
+      - name: Generate native iOS project with SPM
+        run: corepack pnpm exec cap add ios --packagemanager SPM
+      - name: Build unsigned iOS Simulator app
+        working-directory: mobile/probe/ios/App
+        run: |
+          xcodebuild -version
+          xcodebuild -project App.xcodeproj -scheme App \
+            -configuration Debug -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+      - name: Package Simulator app
+        working-directory: mobile/probe/ios/App
+        run: ditto -c -k --keepParent build/Build/Products/Debug-iphonesimulator/App.app mobile-probe-simulator.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sparpreis-guru-mobile-probe-ios-simulator
+          path: mobile/probe/ios/App/mobile-probe-simulator.zip
+          if-no-files-found: error
+          retention-days: 14

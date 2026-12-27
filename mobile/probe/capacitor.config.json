@@ -1,0 +1,8 @@
+{
+  "appId": "guru.sparpreis.probe",
+  "appName": "sparpreis.guru API-Probe",
+  "webDir": "dist",
+  "ios": {
+    "contentInset": "automatic"
+  }
+}
